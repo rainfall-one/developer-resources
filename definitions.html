@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Definitions &amp; Terminology — Rainfall Developer Resources</title>
+  <meta name="description" content="The Rainfall vocabulary: control plane, AI coherence, imprint, verification, lineage, federation, and glossary." />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <main class="main">
+    <article class="content">
+
+      <div class="page-eyebrow">Section 2</div>
+      <h1>Definitions &amp; Terminology</h1>
+      <p class="lede">The Rainfall vocabulary — the terms and mental models you need to read the rest of the docs. Read this before diving into the architecture or build guides.</p>
+
+      <!-- ===== 2.1 ===== -->
+      <section class="section-block" id="control-plane">
+        <h2>2.1 The Control Plane</h2>
+        <h3>The problem</h3>
+        <p>Modern AI systems are probabilistic by nature. The same prompt, run twice, can produce different responses, different tool calls, different escalation paths. For a single chat completion this is tolerable. For agents acting on a user's behalf across many steps, systems, and sessions, it compounds: behavior drifts, retries oscillate, recovery improvises, and corrections made in one session evaporate in the next. This is a <strong>coordination problem, not a capability problem</strong>.</p>
+
+        <h3>What the control plane is</h3>
+        <p>The Rainfall control plane is the layer of the RCS Engine that sits between agents and the underlying models or runtimes they invoke. Its job is to make the system's behavior governed and consistent regardless of which model is running underneath. It orchestrates the 8-step Reflex Chain that every CApp step passes through — detecting behavioral drift before a step runs, enforcing pre- and post-emission policy gates, selecting the right substrate for each capability, recording a tamper-evident audit entry, and advancing the choreography to the next step.</p>
+        <p>The key subsystems implementing this are <strong>Gyre</strong> (the reflex orchestrator and approval lifecycle manager), <strong>Wake</strong> (behavioral continuity and drift detection), <strong>Breakwater</strong> (mediation and verification gates), and <strong>Chinook</strong> (the federated audit ledger).</p>
+
+        <h3>What sits above it (agents)</h3>
+        <p>Above the control plane is where CApps live. A <strong>CApp</strong> is a deployable agentic application composed of one or more <strong>Actors</strong>, wired together through a choreography that defines how they hand off work, branch, run in parallel, and escalate. Actors can be archetype-bound agents authored in Thunderhead, externally-authored agents imported via LangChain / CrewAI / AutoGen, or human operators. All of them pass through the same Engineered Actor Floor and the same Reflex Chain before any output reaches the world.</p>
+
+        <h3>What sits below it (models &amp; runtimes)</h3>
+        <p>Below the control plane is the substrate: the actual models and execution environments. The control plane reaches them through <strong>Tideline</strong> (<code>rainfall-tideline</code>), RCS's universal transport layer, which ships 22 transports across eight classes in v1.0 — model providers (Anthropic, OpenAI), cloud agent platforms (Bedrock, Vertex, Copilot, Agentforce), workflow engines (n8n, Temporal, Inngest), agent frameworks (LangChain, LiteLLM, Vercel AI, CrewAI), native inline and sandboxed execution, and local small language models. The substrate is deliberately interchangeable: a CApp doesn't know or care which backend runs a given step, and can move between them without rewrite.</p>
+
+        <h3>What it doesn't do</h3>
+        <p>The control plane does not write your application logic, perform inference itself, or decide what counts as acceptable behavior in your domain — those are authored by the operator. Its scope is the <strong>governance envelope</strong> — verification, continuity, dispatch, and audit — that every step passes through, not the content of the steps themselves.</p>
+      </section>
+
+      <hr class="section-rule" />
+
+      <!-- ===== 2.2 ===== -->
+      <section class="section-block" id="coherence">
+        <h2>2.2 AI Coherence &amp; Components</h2>
+        <div class="callout tip">
+          <span class="ico">🎯</span>
+          <div><p style="margin:0">AI Coherence is Rainfall's framework for ensuring that CApps behave consistently — <strong>same scenario, same decision</strong> — regardless of which underlying model, vendor, or substrate they run on. The model may phrase differently; the CApp decides consistently.</p></div>
+        </div>
+
+        <h3>2.2.1 What is AI Coherence?</h3>
+        <p>AI Coherence is the ability of a system to produce the same governed decision regardless of the model, vendor, deployment environment, or infrastructure being used. In practice it enables consistent decision-making across models and providers, predictable behavior over time, governance enforced <em>before</em> actions are taken, auditable decision pathways, and portable applications that operate across AI ecosystems. At its core: <strong>Same Scenario → Same Governed Decision</strong>.</p>
+
+        <h3>2.2.2 Behavioral Manifold</h3>
+        <p>A Behavioral Manifold is the combined space in which agent behavior is observed, measured, and governed. RCS evaluates behavior using <strong>B-Space</strong> (Behavior Space — the agent's actions and decisions) and <strong>C-Space</strong> (Context Space — the circumstances surrounding those decisions). Together they let RCS determine whether behavior remains coherent across models, providers, and environments.</p>
+
+        <h3>2.2.3 Prescriptive Modulation</h3>
+        <p>RCS does not modify the internal weights, architecture, or reasoning of AI models. Instead it governs behavior through observable interfaces — context, specifications, tool boundaries, and runtime policies — which keeps it model-agnostic while maintaining coherence.</p>
+
+        <h3>2.2.4 Components overview</h3>
+        <p>RCS is realised as 18 components. The table below summarizes each and its current status.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Component</th><th>Description</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Gyre</strong></td><td>Behavioral substrate — actor execution, choreography orchestration, approval lifecycle, policy coordination</td><td><span class="badge preview">In&nbsp;progress</span></td></tr>
+              <tr><td><strong>Mantle</strong></td><td>Compiled knowledge substrate — knowledge graphs, SLM routing, schema-constrained inference</td><td><span class="badge preview">In&nbsp;progress</span></td></tr>
+              <tr><td><strong>Wake</strong></td><td>Behavioral continuity — longitudinal state that survives model swaps, vendor switches, and time</td><td><span class="badge preview">In&nbsp;progress</span></td></tr>
+              <tr><td><strong>Breakwater</strong></td><td>Mediation layer — pre/post-filter gates, policy engine, behavioral verification before emission</td><td><span class="badge preview">In&nbsp;progress</span></td></tr>
+              <tr><td><strong>Estuary</strong></td><td>API gateway — where all external interfaces (REST, gRPC, MCP, WebSocket) meet the Engine</td><td><span class="badge preview">In&nbsp;progress</span></td></tr>
+              <tr><td><strong>Tideline</strong></td><td>Universal ActDispatcher — sole dispatch path for all capability transports across every vendor substrate</td><td><span class="badge preview">In&nbsp;progress</span></td></tr>
+              <tr><td><strong>Swell</strong></td><td>Federation aggregator — cohort-level federated priors with differential privacy</td><td><span class="badge preview">In&nbsp;progress</span></td></tr>
+              <tr><td><strong>Weir</strong></td><td>Metering and budget engine — cost tracking, quota, and flow regulation</td><td><span class="badge preview">In&nbsp;progress</span></td></tr>
+              <tr><td><strong>Horizon</strong></td><td>SaaS web platform — the browser surface through which the Engine becomes visible</td><td><span class="badge preview">In&nbsp;progress</span></td></tr>
+              <tr><td><strong>Coriolis</strong></td><td>Global infrastructure — topology, config, service registry, distributed foundations</td><td><span class="badge preview">In&nbsp;progress</span></td></tr>
+              <tr><td><strong>Cadence</strong></td><td>Schema-constrained decoding — typed output enforcement and timing primitives</td><td><span class="badge preview">In&nbsp;progress</span></td></tr>
+              <tr><td><strong>Aquifer</strong></td><td>Data persistence — structured storage, schemas, query foundations</td><td><span class="badge preview">In&nbsp;progress</span></td></tr>
+              <tr><td><strong>Strata</strong></td><td>Proposal and branching state machine — sequencing, branching, authoring history</td><td><span class="badge preview">In&nbsp;progress</span></td></tr>
+              <tr><td><strong>Chinook</strong></td><td>Federation and sync — federated audit ledger, cross-region sync, ceremony/partition protocols</td><td><span class="badge preview">In&nbsp;progress</span></td></tr>
+              <tr><td><strong>Lighthouse</strong></td><td>Auth and identity — credentials, consent tiers, cross-org identity translation</td><td><span class="badge preview">In&nbsp;progress</span></td></tr>
+              <tr><td><strong>Cumulus</strong></td><td>CApp catalog — public discovery, fork-lineage explorer, license picker, community surface</td><td><span class="badge preview">In&nbsp;progress</span></td></tr>
+              <tr><td><strong>Thunderhead</strong></td><td>CApp Studio — unified authoring for capability, brand expression, and DSL authoring</td><td><span class="badge preview">In&nbsp;progress</span></td></tr>
+              <tr><td><strong>Spout</strong></td><td>CLI — author by description and run-by-simulation in the terminal; Catchment Zone entry point</td><td><span class="badge preview">In&nbsp;progress</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <hr class="section-rule" />
+
+      <!-- ===== 2.3 ===== -->
+      <section class="section-block" id="imprint">
+        <h2>2.3 Cultural Imprint, Verification &amp; Lineage</h2>
+        <p>These three capabilities are Rainfall's core differentiators — the combination that places it in the upper-right of the positioning map. No competitor offers all three together.</p>
+
+        <h3>Cultural Imprint</h3>
+        <p><strong>What it is:</strong> a persistent behavioral record applied to a CApp's manifold that encodes corrections, conventions, and domain-specific norms — the trail behind the moving CApp. Implemented in <code>rainfall-wake</code>.</p>
+        <p><strong>Why it matters:</strong> a correction you make today persists across a model swap, a vendor switch, and the passage of time. There are 14 imprint types across 8 subdomains (Convergence, Drift, Pluralism, Proactivity, Fidelity, Economic, Authority, Evaluation).</p>
+
+        <h3>Verification</h3>
+        <p><strong>What it is:</strong> pre-emission checks run by <code>rainfall-breakwater</code> before any CApp output reaches the world — cross-modal consistency checks, brand-fidelity scoring, and policy gates. RCS verifies <em>before</em> emission; catching a violation afterward is logging, not governance.</p>
+
+        <h3>Lineage</h3>
+        <p><strong>What it is:</strong> the tamper-evident audit record of every behavioral decision a CApp made — inputs, retrievals, policy applications, escalations, and outputs. It survives model swaps, vendor switches, and ownership changes, so behavior can be audited longitudinally rather than only per call.</p>
+      </section>
+
+      <hr class="section-rule" />
+
+      <!-- ===== 2.4 ===== -->
+      <section class="section-block" id="federation">
+        <h2>2.4 Federation</h2>
+        <h3>The single-vendor problem</h3>
+        <p>When agent infrastructure is owned by a single vendor, your behavioral continuity, audit history, and fork lineage all live inside someone else's account model. If the vendor changes pricing, deprecates an API, or gets acquired, you don't migrate — you rebuild. Single-tenant platforms have no native concept of multi-org collaboration, fork governance, or cross-org delegation.</p>
+
+        <h3>What federation means in Rainfall</h3>
+        <p>Federation is the "Social" COASTS principle made operational: multi-org coordination as a first-class capability. Three layers compose it — a federated audit ledger (<code>rainfall-chinook</code>) handling cross-region sync and reconfiguration; a federation aggregator (<code>rainfall-swell</code>) computing cohort-level priors with differential privacy (k ≥ 10 minimum cohort, Laplace ε = 0.1); and an identity layer (<code>rainfall-lighthouse</code>) that translates identity across orgs and governs per-actor, per-org consent tiers.</p>
+        <p>Each organization retains sovereignty over its own CApps, actors, and specs. Mergers, splits, and divestitures are first-class operations through Thunderhead's Brand Mode. Fork lineage is visible across org boundaries in the Cumulus browser, and the audit ledger survives ownership change — M&amp;A doesn't erase your compliance history.</p>
+
+        <div class="callout note">
+          <span class="ico">🧩</span>
+          <div><p style="margin:0"><strong>For builders:</strong> publish to the Cumulus catalog and let other orgs fork your work with traceable provenance; bring in cross-org contractors with scoped consent you control; and keep your behavioral history through an M&amp;A. A builder on a single-vendor platform rebuilds after every major organizational event — a builder on Rainfall keeps going.</p></div>
+        </div>
+      </section>
+
+      <hr class="section-rule" />
+
+      <!-- ===== 2.5 ===== -->
+      <section class="section-block" id="glossary">
+        <h2>2.5 Glossary</h2>
+        <p>One-line definitions of the core Rainfall terms. When you hit an unfamiliar word elsewhere in the docs, look it up here.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Actor</strong></td><td>The computational unit inside a CApp; a defined purpose, capabilities, and interface. Actors are composed through a choreography to produce a CApp's behavior.</td></tr>
+              <tr><td><strong>Agent</strong></td><td>An AI-driven entity that takes actions and makes decisions on behalf of a principal. On RCS, agents are authored as CApps and governed through COASTS.</td></tr>
+              <tr><td><strong>Archetype</strong></td><td>A typed modulation profile — a reusable behavioral template (e.g. compliance, onboarding, contract review) you extend when building a CApp.</td></tr>
+              <tr><td><strong>Aura</strong></td><td>A persistent, portable presence for an actor (person, org, brand, device) across applications, models, and platforms — the state and identity governance acts upon.</td></tr>
+              <tr><td><strong>Behavioral Manifold</strong></td><td>The combined B-Space + C-Space in which a CApp's behavior is observed, measured, and governed.</td></tr>
+              <tr><td><strong>CApp (Coherent App)</strong></td><td>A governed agentic application packaging capability, behavioral continuity, and sovereign presence as one portable artifact. Probabilistic by nature, deterministic by design.</td></tr>
+              <tr><td><strong>CKB (Corrections Knowledge Base)</strong></td><td>The store of approved behavioral corrections for a CApp; candidate imprints are promoted here after human review.</td></tr>
+              <tr><td><strong>COASTS</strong></td><td>The six platform principles: Composable, Open, Authored, Social, Trusted, Specialized.</td></tr>
+              <tr><td><strong>Coherence</strong></td><td>Same scenario → same governed decision across substrates, while surface text may vary. Behavioral determinism, not bit-identical output.</td></tr>
+              <tr><td><strong>Control Plane</strong></td><td>The central coordination layer that manages agent interactions, state, and policy.</td></tr>
+              <tr><td><strong>Cultural Imprint</strong></td><td>A persistent behavioral record encoding corrections, conventions, and domain norms; implemented in <code>rainfall-wake</code>.</td></tr>
+              <tr><td><strong>Drift</strong></td><td>Detected divergence between a CApp's authored intent and its observed runtime behavior; detected by Gyre.</td></tr>
+              <tr><td><strong>Engineered Actor</strong></td><td>An Actor satisfying the 8-invariant Engineered Actor Floor enforced before Breakwater gating.</td></tr>
+              <tr><td><strong>Ejection</strong></td><td>Exporting a CApp byte-identical from one RCS instance and restoring it on another with no behavioral drift.</td></tr>
+              <tr><td><strong>Federation</strong></td><td>Multi-org coordination across three levels — audit ledger (Chinook), behavioral priors (Swell), and identity (Lighthouse).</td></tr>
+              <tr><td><strong>Fork Lineage</strong></td><td>The tamper-evident record of a CApp's provenance as it is published and forked across orgs; survives M&amp;A.</td></tr>
+              <tr><td><strong>Imprint</strong></td><td>A single behavioral correction stored in the ImprintCatalogue. 14 types across 8 subdomains.</td></tr>
+              <tr><td><strong>Lineage</strong></td><td>The tamper-evident audit record of every decision a CApp made; survives model swaps and ownership changes.</td></tr>
+              <tr><td><strong>Namespace</strong></td><td>The organizational scope that isolates CApps, Actors, and their persisted state.</td></tr>
+              <tr><td><strong>Operator</strong></td><td>The individual or org that authors and deploys a CApp on RCS.</td></tr>
+              <tr><td><strong>Prescriptive Modulation</strong></td><td>Governing behavior without modifying model internals — through specs, policies, constraints, and runtime controls.</td></tr>
+              <tr><td><strong>RCS</strong></td><td>The Rainfall Coherence System: the platform CApps run on; 18 components across three zones (Cistern, Convergence, Catchment).</td></tr>
+              <tr><td><strong>Reflex Chain</strong></td><td>The 8-step lifecycle Gyre executes per step: <code>wake::pre-check → mantle::infer → breakwater::pre-gate → tideline::act-dispatch → breakwater::post-gate → wake::post-update → weir::meter → chinook::anchor</code>.</td></tr>
+              <tr><td><strong>RWU (Rainfall Work Unit)</strong></td><td>The metered unit of compute consumption, emitted by Weir at step 7 of the Reflex Chain.</td></tr>
+              <tr><td><strong>Sovereignty Mode</strong></td><td>One of four deployment configs: Managed Cloud, Embedded, Hybrid, or Federated.</td></tr>
+              <tr><td><strong>Substrate</strong></td><td>The underlying model provider or execution environment a CApp is dispatched to.</td></tr>
+              <tr><td><strong>Thunderhead</strong></td><td>The Web Client / CApp Studio where operators author CApps.</td></tr>
+              <tr><td><strong>Verification</strong></td><td>Pre-emission checks run by <code>rainfall-breakwater</code> before output reaches the world.</td></tr>
+              <tr><td><strong>Vendor Portability</strong></td><td>The guarantee that the same CApp runs on any supported substrate via Tideline adapters, with no rewrite.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="pager">
+        <a href="start-here.html"><span class="dir">← Previous</span>Start Here</a>
+        <a class="nxt" href="knowledge-wiki.html"><span class="dir">Next →</span>Knowledge Wiki</a>
+      </div>
+
+      <div class="page-footer">
+        <span>© 2026 Rainfall Inc.</span>
+        <span><a href="https://www.rainfall.one" target="_blank" rel="noopener">rainfall.one ↗</a></span>
+      </div>
+    </article>
+  </main>
+  <script src="assets/nav.js"></script>
+</body>
+</html>

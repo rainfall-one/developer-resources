@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tools &amp; Resources — Rainfall Developer Resources</title>
+  <meta name="description" content="GitHub repo, local build, API surface, MCP server, CLI, SDKs, architecture diagrams, and the whitepaper." />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <main class="main">
+    <article class="content">
+
+      <div class="page-eyebrow">Section 4</div>
+      <h1>Tools &amp; Resources</h1>
+      <p class="lede">Everything you need to start building — and where to find the authoritative source for each. Reference content lives in GitHub and the wiki; this section is the index and signpost that connects them.</p>
+
+      <div class="callout warn">
+        <span class="ico">🚧</span>
+        <div><p style="margin:0"><strong>Coming online soon.</strong> The public repo, API, MCP server, CLI, and SDKs are landing in the run-up to RCS v1.0 (Q3 2026). Each card below states what's coming and exactly what engineering needs to supply to make it live. Links activate the moment each lands.</p></div>
+      </div>
+
+      <!-- 4.1 -->
+      <section class="section-block" id="github">
+        <h2>4.1 GitHub Repository <span class="badge preview">Link pending</span></h2>
+        <p>The Rainfall GitHub repository is the <strong>primary source of truth</strong> for code, examples, and install instructions. Once you leave these docs, the repo README is your effective developer landing page — invest in it disproportionately: a 5-minute read with a quickstart, a diagram, and links back here.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Directory</th><th>Contents</th></tr></thead>
+            <tbody>
+              <tr><td><code>/examples</code></td><td>Runnable example agents (CApps)</td></tr>
+              <tr><td><code>/docs</code></td><td>Technical wiki and reference</td></tr>
+              <tr><td><code>/src</code></td><td>Core SDK source</td></tr>
+              <tr><td><code>README.md</code></td><td>Quickstart and orientation</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn"><span class="ico">📝</span><div><p style="margin:0"><strong>Needs:</strong> the public repo URL (e.g. <code>github.com/rainfall-one/&lt;repo&gt;</code>), confirmed directory layout, and links to Issues &amp; Discussions (see <a href="community.html#github-issues">5.2</a>).</p></div></div>
+      </section>
+
+      <hr class="section-rule" />
+
+      <!-- 4.2 NEW: local build -->
+      <section class="section-block" id="local-build">
+        <h2>4.2 Local Build &amp; Install <span class="badge planned">Planned</span></h2>
+        <p>Because RCS is decentralized and accelerator-free, developers can clone the repo and run a full local build to test a CApp end-to-end on their own machine. This page will be the canonical "download, install, run locally" guide.</p>
+        <p>Recommended shape for this page once the repo is live:</p>
+        <ul>
+          <li><strong>Clone &amp; bootstrap</strong> — <code>git clone</code>, install dependencies, one-command setup script.</li>
+          <li><strong>Run the engine locally</strong> — start a local RCS instance (embedded/sovereignty mode) and confirm it's healthy.</li>
+          <li><strong>Run the example CApp</strong> — execute a sample from <code>/examples</code> and watch the reflex chain receipts.</li>
+          <li><strong>Configuration</strong> — environment variables, ports, local model routing (on-device SLM vs. frontier).</li>
+          <li><strong>Troubleshooting</strong> — common failures and fixes.</li>
+        </ul>
+        <div class="callout warn"><span class="ico">📝</span><div><p style="margin:0"><strong>Needs:</strong> the clone + build + run commands, supported platforms, local-mode config, and the reference example to run.</p></div></div>
+      </section>
+
+      <hr class="section-rule" />
+
+      <!-- 4.3 -->
+      <section class="section-block" id="api-surface">
+        <h2>4.3 API Surface — Estuary <span class="badge preview">In progress</span></h2>
+        <p><strong>Estuary</strong> is the RCS API gateway — the surface where all external interfaces meet the Engine. In v1.0 it exposes REST, gRPC, MCP, and WebSocket. The full reference is canonical in the GitHub wiki; this page is the summary and signpost.</p>
+        <ul>
+          <li><strong>Protocols:</strong> REST · gRPC · MCP · WebSocket</li>
+          <li><strong>Auth:</strong> API key issued to developers (managed by Lighthouse, the identity layer)</li>
+          <li><strong>Covers:</strong> authoring &amp; running CApps, inspecting reflex-chain receipts, managing imprints, metering/usage</li>
+        </ul>
+        <div class="callout warn"><span class="ico">📝</span><div><p style="margin:0"><strong>Needs:</strong> base URL, auth scheme details, versioning policy, an OpenAPI/proto spec link, and the canonical wiki reference URL.</p></div></div>
+      </section>
+
+      <hr class="section-rule" />
+
+      <!-- 4.4 MCP -->
+      <section class="section-block" id="mcp">
+        <h2>4.4 MCP Server <span class="badge planned">Planned</span></h2>
+        <p>RCS exposes a <strong>Model Context Protocol (MCP)</strong> interface through Estuary, so MCP-compatible clients and agents can interact with the control plane using a standard protocol. This page will document how to connect.</p>
+        <p>Recommended shape:</p>
+        <ul>
+          <li><strong>Connection</strong> — server endpoint/command and client config snippet.</li>
+          <li><strong>Tools exposed</strong> — the MCP tools RCS surfaces (e.g. run a CApp, fetch audit receipts, manage imprints).</li>
+          <li><strong>Auth</strong> — how credentials flow over MCP.</li>
+          <li><strong>Example</strong> — a working config for a common MCP client.</li>
+        </ul>
+        <div class="callout warn"><span class="ico">📝</span><div><p style="margin:0"><strong>Needs:</strong> the MCP server endpoint/launch command, the list of exposed tools with schemas, and a sample client configuration.</p></div></div>
+      </section>
+
+      <hr class="section-rule" />
+
+      <!-- 4.5 SDKs -->
+      <section class="section-block" id="sdks">
+        <h2>4.5 SDKs <span class="badge planned">Planned</span></h2>
+        <p>Language SDKs wrap the control-plane API for ergonomic, in-language development.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>SDK</th><th>Status</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td>Python</td><td><span class="badge planned">Planned · Q3</span></td><td>First SDK; repo + README until it lands</td></tr>
+              <tr><td>Node / TypeScript</td><td><span class="badge planned">Planned · Q4</span></td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn"><span class="ico">📝</span><div><p style="margin:0"><strong>Needs:</strong> package names, install commands, quickstart snippet per language, and reference-doc links.</p></div></div>
+      </section>
+
+      <hr class="section-rule" />
+
+      <!-- 4.6 architecture -->
+      <section class="section-block" id="architecture">
+        <h2>4.6 Architecture Diagrams <span class="badge ga">Ready</span></h2>
+        <p>A single home for Rainfall architecture diagrams — easy to find, reference, and drop into your own decks.</p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 660 220" role="img" aria-label="The RCS reflex chain: eight stages from state check to audit anchoring.">
+            <defs><style>.t{font:600 11px Inter,sans-serif;fill:#16161d}.h{font:700 9px ui-monospace,monospace;fill:#2f4cdd}</style>
+            <marker id="a2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#b9bcc8"/></marker></defs>
+            <text x="20" y="28" style="font:700 13px Inter,sans-serif;fill:#16161d">Reflex Chain · per step</text>
+            <!-- 8 boxes in 2 rows -->
+            <g>
+              <rect x="20"  y="46" width="150" height="48" rx="8" fill="#fbfbfc" stroke="#e7e8ec"/><text x="32" y="66" class="t">1 · State Check</text><text x="32" y="82" class="h">wake::pre-check</text>
+              <rect x="190" y="46" width="150" height="48" rx="8" fill="#fbfbfc" stroke="#e7e8ec"/><text x="202" y="66" class="t">2 · Inference</text><text x="202" y="82" class="h">mantle::infer</text>
+              <rect x="360" y="46" width="150" height="48" rx="8" fill="#eef1fe" stroke="#d9e0fb"/><text x="372" y="66" class="t">3 · Pre-Gate</text><text x="372" y="82" class="h">breakwater::pre-gate</text>
+              <rect x="510" y="46" width="130" height="48" rx="8" fill="#fbfbfc" stroke="#e7e8ec"/><text x="522" y="66" class="t">4 · Dispatch</text><text x="522" y="82" class="h">tideline::act</text>
+            </g>
+            <g>
+              <rect x="510" y="126" width="130" height="48" rx="8" fill="#eef1fe" stroke="#d9e0fb"/><text x="522" y="146" class="t">5 · Post-Gate</text><text x="522" y="162" class="h">breakwater::post</text>
+              <rect x="360" y="126" width="150" height="48" rx="8" fill="#fbfbfc" stroke="#e7e8ec"/><text x="372" y="146" class="t">6 · State Update</text><text x="372" y="162" class="h">wake::post-update</text>
+              <rect x="190" y="126" width="150" height="48" rx="8" fill="#fbfbfc" stroke="#e7e8ec"/><text x="202" y="146" class="t">7 · Metering</text><text x="202" y="162" class="h">weir::meter</text>
+              <rect x="20"  y="126" width="150" height="48" rx="8" fill="#16161d"/><text x="32" y="146" class="t" style="fill:#fff">8 · Audit Anchor</text><text x="32" y="162" class="h" style="fill:#9fb0ff">chinook::anchor</text>
+            </g>
+            <line x1="170" y1="70" x2="190" y2="70" stroke="#b9bcc8" stroke-width="1.5" marker-end="url(#a2)"/>
+            <line x1="340" y1="70" x2="360" y2="70" stroke="#b9bcc8" stroke-width="1.5" marker-end="url(#a2)"/>
+            <line x1="510" y1="70" x2="510" y2="70" stroke="#b9bcc8" stroke-width="1.5"/>
+            <path d="M575,94 L575,126" stroke="#b9bcc8" stroke-width="1.5" marker-end="url(#a2)"/>
+            <line x1="510" y1="150" x2="510" y2="150" stroke="#b9bcc8" stroke-width="1.5"/>
+            <line x1="510" y1="150" x2="510" y2="150" stroke="#b9bcc8" stroke-width="1.5"/>
+            <line x1="360" y1="150" x2="340" y2="150" stroke="#b9bcc8" stroke-width="1.5" marker-end="url(#a2)"/>
+            <line x1="190" y1="150" x2="170" y2="150" stroke="#b9bcc8" stroke-width="1.5" marker-end="url(#a2)"/>
+            <line x1="510" y1="150" x2="490" y2="150" stroke="#b9bcc8" stroke-width="1.5" marker-end="url(#a2)"/>
+          </svg>
+          <figcaption>The eight-stage reflex chain executed per step. Stages 3 and 5 (highlighted) are the policy gates. See <a href="knowledge-wiki.html#reflex-chain">Understanding the Reflex Chain</a>.</figcaption>
+        </figure>
+
+        <p>This page should also collect the system architecture diagram (agents → control plane → models/runtimes), the competitive positioning map, and the federation diagram as they are finalized as shareable assets.</p>
+        <div class="callout warn"><span class="ico">📝</span><div><p style="margin:0"><strong>Needs:</strong> final high-resolution exports (SVG/PNG) of the system, positioning, and federation diagrams for download.</p></div></div>
+      </section>
+
+      <hr class="section-rule" />
+
+      <!-- 4.7 whitepaper -->
+      <section class="section-block" id="whitepaper">
+        <h2>4.7 Whitepaper &amp; Downloads <span class="badge ga">Available</span></h2>
+        <p>The technical whitepaper provides the in-depth conceptual and architectural foundation for RCS: the problem, the architecture, the coherence mechanism, the reflex lifecycle, substrate-neutral orchestration, edge deployment, and a formal definition of coherence with an evaluation methodology.</p>
+
+        <div class="res-row">
+          <div class="res-meta"><h4>RCS Technical Whitepaper</h4><p>Read in the browser with section navigation · updated June 23, 2026</p></div>
+          <div style="display:flex;gap:10px;flex-shrink:0;">
+            <a class="btn" href="assets/RCS_Whitepaper_260623.pdf" target="_blank" rel="noopener">↓ Download PDF</a>
+            <a class="btn btn-primary" href="https://onset.rainfall.one/demos/RCS-Whitepaper-Web/index.html" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="pager">
+        <a href="knowledge-wiki.html"><span class="dir">← Previous</span>Knowledge Wiki</a>
+        <a class="nxt" href="community.html"><span class="dir">Next →</span>Community &amp; Support</a>
+      </div>
+
+      <div class="page-footer">
+        <span>© 2026 Rainfall Inc.</span>
+        <span><a href="https://www.rainfall.one" target="_blank" rel="noopener">rainfall.one ↗</a></span>
+      </div>
+    </article>
+  </main>
+  <script src="assets/nav.js"></script>
+</body>
+</html>

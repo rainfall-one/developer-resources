@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Knowledge Wiki — Rainfall Developer Resources</title>
+  <meta name="description" content="Prerequisites, the reflex chain, your first agent, the control-plane API, and patterns for building on Rainfall." />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <main class="main">
+    <article class="content">
+
+      <div class="page-eyebrow">Section 3</div>
+      <h1>Knowledge Wiki</h1>
+      <p class="lede">The practical "how do I actually use this" section. For the MVP it's intentionally lean — most code depth lives in the GitHub repo. These pages are the narrative guide that points you there.</p>
+
+      <div class="callout note">
+        <span class="ico">🔗</span>
+        <div><p style="margin:0">Reference content (install commands, API reference) lives in the repo and wiki so it never goes stale. This section links to the source of truth rather than duplicating it.</p></div>
+      </div>
+
+      <!-- 3.1 -->
+      <section class="section-block" id="prerequisites">
+        <h2>3.1 Prerequisites &amp; Setup <span class="badge preview">Preview</span></h2>
+        <p>Everything you need installed and configured before building with Rainfall. The canonical, always-current version lives in the repo README — once the repo is public this page links straight to it.</p>
+
+        <h4>System requirements</h4>
+        <p>RCS is accelerator-free by design: it runs from cloud clusters down to desktops and edge devices without hardware accelerators. Detailed minimum versions (OS, language runtimes, memory) will be published with the repo README.</p>
+
+        <h4>Install (illustrative)</h4>
+        <pre><code># Placeholder — final command ships with the public repo
+pip install rainfall-sdk</code></pre>
+
+        <h4>Get your API key</h4>
+        <p>Early developers receive a Control Plane API key. The credential-issuing flow is documented on the <a href="tools.html#api-surface">API Surface</a> page.</p>
+
+        <h4>Environment</h4>
+        <pre><code># Placeholder — final variable names ship with the repo
+export RAINFALL_API_KEY=your_key_here</code></pre>
+
+        <div class="callout warn">
+          <span class="ico">📝</span>
+          <div><p style="margin:0"><strong>Needs from engineering:</strong> exact runtime versions, the canonical install command, the credential-issuing steps, and a "verify your setup" command. See <a href="tools.html#local-build">Local Build &amp; Install</a>.</p></div>
+        </div>
+      </section>
+
+      <hr class="section-rule" />
+
+      <!-- 3.2 reflex chain -->
+      <section class="section-block" id="reflex-chain">
+        <h2>3.2 Understanding the Reflex Chain <span class="badge preview">Preview</span></h2>
+        <p>The Reflex Chain is the fixed governance lifecycle that every request passes through within RCS. Rather than letting requests move directly from inference to execution, RCS applies a structured sequence of validation, governance, metering, and auditing steps — so decisions stay coherent, policy-compliant, and traceable regardless of the underlying model or provider. It is one of the core mechanisms through which RCS maintains AI Coherence.</p>
+
+        <h3>Why it exists</h3>
+        <p>Traditional systems often execute actions immediately after inference, which leads to inconsistent decisions across models, policy violations, limited auditability, and difficulty tracing failures. The Reflex Chain introduces governance <em>before</em> actions are emitted, ensuring every decision follows the same controlled lifecycle.</p>
+
+        <h3>The eight stages</h3>
+        <p>Gyre executes the chain for every FlowRunner step. Each reflex owns exactly one concern and the order is fixed.</p>
+        <ol class="steps">
+          <li><strong>State Check</strong> <span class="hook">wake::pre-check</span><p>Evaluate the current behavioral and contextual state before processing begins.</p></li>
+          <li><strong>Inference</strong> <span class="hook">mantle::infer</span><p>The selected model generates a proposed response or action (runs once).</p></li>
+          <li><strong>Pre-Emission Gate</strong> <span class="hook">breakwater::pre-gate</span><p>Evaluate the proposed output against policies, constraints, and behavioral requirements before execution.</p></li>
+          <li><strong>Dispatch</strong> <span class="hook">tideline::act-dispatch</span><p>Route approved actions to the appropriate service, tool, workflow, or external system.</p></li>
+          <li><strong>Post-Emission Gate</strong> <span class="hook">breakwater::post-gate</span><p>Validate and monitor execution outcomes for compliance and consistency.</p></li>
+          <li><strong>State Update</strong> <span class="hook">wake::post-update</span><p>Update system state to reflect the completed interaction, atomically with the step.</p></li>
+          <li><strong>Metering</strong> <span class="hook">weir::meter</span><p>Record resource consumption and operational activity (emits the RWU).</p></li>
+          <li><strong>Audit Anchoring</strong> <span class="hook">chinook::anchor</span><p>Generate and preserve a tamper-evident record of the decision and execution path.</p></li>
+        </ol>
+
+        <p>Two reflexes are policy gates (pre- and post-emission). On a violation the chain doesn't merely record it — it re-elicits, stops, or rewinds, so a rule breach changes the outcome rather than just the log. Because every step emits the same eight-reflex receipt, the audit story is uniform across applications, substrates, and vendors. In short: <strong>Same Scenario → Same Governed Decision.</strong></p>
+      </section>
+
+      <hr class="section-rule" />
+
+      <!-- 3.3 -->
+      <section class="section-block" id="first-agent">
+        <h2>3.3 Your First Agent on Rainfall <span class="badge preview">Preview</span></h2>
+        <p>A step-by-step walkthrough for building and running your first agent on the Rainfall control plane (15–30 minutes). Assumes you've completed <a href="#prerequisites">Prerequisites &amp; Setup</a>.</p>
+
+        <h4>What you'll build</h4>
+        <p>A single-actor CApp that performs one clear task and behaves the same way across repeated runs — the goal is to introduce the control plane and the reflex chain, not to build something elaborate.</p>
+
+        <h4>Step 1 — Define your agent</h4>
+        <pre><code># Placeholder — runnable example ships with the repo /examples
+</code></pre>
+        <h4>Step 2 — Connect to the control plane</h4>
+        <pre><code># Placeholder — runnable example ships with the repo /examples
+</code></pre>
+        <h4>Step 3 — Run it</h4>
+        <pre><code># Placeholder — runnable example ships with the repo /examples
+</code></pre>
+
+        <h4>What just happened</h4>
+        <p>Under the hood, each step your agent took ran through the eight-stage <a href="#reflex-chain">Reflex Chain</a> — state checked, output gated before and after emission, metered, and anchored to the audit ledger.</p>
+
+        <div class="callout warn">
+          <span class="ico">📝</span>
+          <div><p style="margin:0"><strong>Needs from engineering:</strong> the canonical "hello world" CApp, runnable from the repo, with copy-paste code for all three steps and expected output.</p></div>
+        </div>
+      </section>
+
+      <hr class="section-rule" />
+
+      <!-- 3.4 -->
+      <section class="section-block" id="control-plane-api">
+        <h2>3.4 Working with the Control Plane API <span class="badge preview">Preview</span></h2>
+        <p>A high-level guide to the Rainfall Control Plane API — the entry point for programmatic interaction. The full surface is documented on the <a href="tools.html#api-surface">API Surface</a> page (the wiki/repo is the canonical reference).</p>
+        <ul>
+          <li><strong>API overview</strong> — what the control plane exposes and what you can do with it.</li>
+          <li><strong>Authentication</strong> — how to authenticate requests (credentials from <a href="#prerequisites">3.1</a>).</li>
+          <li><strong>Core operations</strong> — the handful of operations you'll use day-to-day, each with a minimal example.</li>
+          <li><strong>Error handling</strong> — common errors and what to do about them.</li>
+        </ul>
+        <div class="callout warn">
+          <span class="ico">📝</span>
+          <div><p style="margin:0"><strong>Needs from engineering:</strong> the protocol set (REST / gRPC / MCP / WebSocket via Estuary), auth scheme, the 3–5 core operations, and a link to the full reference.</p></div>
+        </div>
+      </section>
+
+      <hr class="section-rule" />
+
+      <!-- 3.5 -->
+      <section class="section-block" id="patterns">
+        <h2>3.5 Patterns &amp; Best Practices <span class="badge planned">Planned · v1.1</span></h2>
+        <p>Common patterns and best practices for building production-quality agents on the control plane. This page fills in after the first wave of developer usage, using real questions as signal for what to document.</p>
+        <p>In the meantime: join the <a href="community.html#telegram">Telegram</a> to ask questions, browse the <a href="tools.html#github">repo examples</a> for reference implementations, and see <a href="#first-agent">Your First Agent</a> for the baseline.</p>
+      </section>
+
+      <hr class="section-rule" />
+
+      <!-- 3.6 -->
+      <section class="section-block" id="byo-framework">
+        <h2>3.6 Bring Your Own Framework <span class="badge planned">Planned · v1.1</span></h2>
+        <p>Rainfall is framework-agnostic. This page will document how to run the control plane <em>beneath</em> the frameworks you already use:</p>
+        <ul>
+          <li>LangGraph / LangChain</li>
+          <li>CrewAI</li>
+          <li>AutoGPT</li>
+          <li>Custom / bring your own</li>
+        </ul>
+        <p>Externally-authored agents are imported via Tideline transport adapters and pass through the same Engineered Actor Floor and Reflex Chain as native actors. Integration examples will ship in the repo.</p>
+      </section>
+
+      <div class="pager">
+        <a href="definitions.html"><span class="dir">← Previous</span>Definitions &amp; Terminology</a>
+        <a class="nxt" href="tools.html"><span class="dir">Next →</span>Tools &amp; Resources</a>
+      </div>
+
+      <div class="page-footer">
+        <span>© 2026 Rainfall Inc.</span>
+        <span><a href="https://www.rainfall.one" target="_blank" rel="noopener">rainfall.one ↗</a></span>
+      </div>
+    </article>
+  </main>
+  <script src="assets/nav.js"></script>
+</body>
+</html>

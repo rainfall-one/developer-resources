@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Start Here — Rainfall Developer Resources</title>
+  <meta name="description" content="What Rainfall is, who it's for, how it fits the agent ecosystem, and what's ready today." />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <main class="main">
+    <article class="content">
+
+      <div class="page-eyebrow">Section 1</div>
+      <h1>Start Here</h1>
+      <p class="lede">The context every developer needs before writing a line of code. This section answers four questions: what Rainfall is, who it's for, how it fits the agent ecosystem, and what's ready right now.</p>
+
+      <!-- ============ 1.1 ============ -->
+      <section class="section-block" id="what-is-rainfall">
+        <h2>1.1 What is Rainfall? <span class="badge preview">Preview</span></h2>
+        <p>AI systems are inherently probabilistic, which creates drift, inconsistency, and unreliable behavior across both single agents and large-scale autonomous systems. <strong>Rainfall is the AI Coherence layer for enterprise AI</strong>, enabling governed, trustworthy, and predictable behavior at scale. Unlike observability or orchestration tools that react after failures occur, Rainfall continuously defines, enforces, and audits behavior before, during, and after runtime to guide agents toward expected outcomes.</p>
+        <p>At the core is the <strong>Rainfall Coherence System (RCS)</strong>, which encodes identity, permissions, and behavioral boundaries without centralizing data — letting autonomous AI systems scale reliably and responsibly.</p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 640 300" role="img" aria-label="The agentic stack: data layer, intelligence layer, and the RCS governance layer producing CApps.">
+            <defs>
+              <style>
+                .lbl{font:600 14px Inter,sans-serif;fill:#16161d}
+                .sm{font:12px Inter,sans-serif;fill:#797b86}
+                .cap{font:700 11px Inter,sans-serif;fill:#2f4cdd;letter-spacing:.06em}
+              </style>
+            </defs>
+            <!-- CApp output -->
+            <rect x="430" y="20" width="190" height="64" rx="10" fill="#16161d"/>
+            <text x="525" y="46" text-anchor="middle" font="700 14px Inter" fill="#fff" style="font:700 14px Inter,sans-serif">CApp</text>
+            <text x="525" y="65" text-anchor="middle" class="sm" fill="#c7c9d6">Coherent Application</text>
+            <!-- RCS layer -->
+            <rect x="20" y="110" width="600" height="70" rx="10" fill="#eef1fe" stroke="#d9e0fb"/>
+            <text x="40" y="135" class="cap">GOVERNANCE / HARNESS LAYER</text>
+            <text x="40" y="158" class="lbl">Rainfall Coherence System (RCS)</text>
+            <text x="40" y="174" class="sm">surface modulation · reflex chain · manifold &amp; imprints · audit</text>
+            <!-- intelligence layer -->
+            <rect x="20" y="195" width="290" height="56" rx="10" fill="#f6f7f9" stroke="#e7e8ec"/>
+            <text x="40" y="218" class="lbl">Intelligence layer</text>
+            <text x="40" y="236" class="sm">probabilistic models · one or many vendors</text>
+            <!-- data layer -->
+            <rect x="330" y="195" width="290" height="56" rx="10" fill="#f6f7f9" stroke="#e7e8ec"/>
+            <text x="350" y="218" class="lbl">Data layer</text>
+            <text x="350" y="236" class="sm">knowledge · tools · systems of record</text>
+            <!-- arrow -->
+            <line x1="320" y1="110" x2="430" y2="84" stroke="#b9bcc8" stroke-width="1.5" marker-end="url(#ah)"/>
+            <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#b9bcc8"/></marker></defs>
+          </svg>
+          <figcaption>The agentic stack. RCS is the governance layer that converts a probabilistic intelligence layer into dependable, deployable applications (CApps).</figcaption>
+        </figure>
+
+        <h3>What you can build</h3>
+        <ul>
+          <li><strong>A customer-facing agent that behaves the same way across every channel</strong> — same tone, same escalation thresholds, same recovery patterns whether it's running your app, your support flow, or a partner's surface, without sharing customer data across them.</li>
+          <li><strong>A multi-agent workflow that converges instead of oscillates</strong> — handoffs between specialist agents stay bounded, retries don't spiral, and the whole system stays auditable end to end.</li>
+          <li><strong>A Personal AI that carries a user's preferences and constraints across tools</strong> — corrections persist, autonomy expands within limits the user controls, and no raw content or identity moves between systems.</li>
+        </ul>
+
+        <h3>Two architectural primitives: Aura &amp; the Coherence Engine</h3>
+        <p>The <strong>Aura</strong> is the sovereign state — identity, consent tiers, behavioral contracts, behavioral imprint, and audit history — portable across runtimes and owned by the actor it represents. The <strong>Coherence Engine</strong> is the runtime that activates it: modulation, pre-emission verification, continual learning, and federation routing. The two meet at the <strong>actor boundary</strong>, where every emission is observed and modulated.</p>
+        <p>What the Engine produces, the customer takes home: behavioral contracts, audit receipts, and behavioral imprints. <em>The Aura is what you own. The Coherence Engine is what makes the Aura act.</em></p>
+      </section>
+
+      <hr class="section-rule" />
+
+      <!-- ============ 1.2 ============ -->
+      <section class="section-block" id="who-its-for">
+        <h2>1.2 Who This Is For</h2>
+        <p>Rainfall's developer resources serve three audiences. Find the one that fits and follow the suggested path.</p>
+
+        <div class="feature-grid">
+          <div class="feature">
+            <h4>Hackathon builder</h4>
+            <p>48 hours, a teammate or two, an idea you want on stage. You want the shortest path from "what is this?" to a working CApp a judge can watch run.</p>
+          </div>
+          <div class="feature">
+            <h4>Professional agent developer</h4>
+            <p>You ship agents with LangGraph, CrewAI, or a homegrown orchestrator and have felt the gap where models behave inconsistently. You want a behavioral layer <em>beneath</em> your framework that makes agents converge.</p>
+          </div>
+          <div class="feature">
+            <h4>Enterprise evaluator</h4>
+            <p>A technical buyer or architect assessing whether Rainfall belongs in a production stack. You care about stability under load, a credible governance story, and a roadmap you can plan against.</p>
+          </div>
+        </div>
+
+        <div class="callout tip">
+          <span class="ico">🧭</span>
+          <div>
+            <p style="margin:0"><strong>Suggested paths.</strong> Professional developers: <a href="definitions.html">Definitions</a> → <a href="knowledge-wiki.html">Knowledge Wiki</a> → <a href="tools.html">Tools &amp; Resources</a>. Enterprise evaluators: start with <a href="#status-roadmap">Status &amp; Roadmap</a> below. Hackathon builders: the dedicated Hackathon section is coming post-MVP — for now, follow the developer path.</p>
+          </div>
+        </div>
+      </section>
+
+      <hr class="section-rule" />
+
+      <!-- ============ 1.3 ============ -->
+      <section class="section-block" id="ecosystem">
+        <h2>1.3 How Rainfall Fits in the Agent Ecosystem</h2>
+        <p>Rainfall operates <strong>above the model layer</strong> and independent of any single provider. It is complementary to most of the tools developers already use, not a replacement.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Category</th><th>Examples</th><th>How Rainfall relates</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Hyperscalers</strong></td>
+                <td>AWS Bedrock, Google Vertex, Microsoft Copilot Studio</td>
+                <td>Excellent substrate for running models in production. Their governance is anchored to the call, the tenant, and the cloud. Coherence <em>across</em> vendors, time, and heterogeneous agents sits outside their scope — Rainfall applies the same constraints whichever one you call.</td>
+              </tr>
+              <tr>
+                <td><strong>Frameworks</strong></td>
+                <td>LangChain / LangGraph, CrewAI</td>
+                <td>They compose capability. Rainfall governs how that capability behaves at decision boundaries — how retries converge, how escalation is structured, how recovery stabilizes. Keep your framework; add Rainfall beneath it.</td>
+              </tr>
+              <tr>
+                <td><strong>Vertical enterprise suites</strong></td>
+                <td>Salesforce Agentforce, IBM watsonx</td>
+                <td>Great when agents are tightly bound to one system of record. Rainfall is a horizontal coherence layer that works across vendor suites, so behavioral policy follows your agents wherever they execute.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Where Rainfall plays</h3>
+        <p>Rainfall occupies an unclaimed quadrant: <strong>community federation</strong> on one axis and <strong>cultural imprint, verification &amp; lineage</strong> on the other. Federation means Auras and agents coordinate through shared boundaries rather than a central orchestrator. Cultural imprint means behavior carries forward — corrections persist, retries converge — without centralizing personal data. Verification and lineage mean every interaction at the boundary is inspectable and replayable, so behavior can be audited longitudinally rather than only per call.</p>
+      </section>
+
+      <hr class="section-rule" />
+
+      <!-- ============ 1.4 ============ -->
+      <section class="section-block" id="status-roadmap">
+        <h2>1.4 Status &amp; Roadmap</h2>
+        <p>Developers respect honesty. This is the highest-trust page on the site: what's available today, what's in preview, and what's planned, so you can make informed build decisions. RCS v1.0 is targeted for <strong>Q3 2026</strong>.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Feature / Capability</th><th>Status</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td>Control Plane API</td><td><span class="badge preview">Preview</span></td><td>Available to early developers</td></tr>
+              <tr><td>AI Coherence components</td><td><span class="badge preview">Preview</span></td><td>Subset available; full set Q3</td></tr>
+              <tr><td>Cultural Imprint</td><td><span class="badge preview">Preview</span></td><td>See whitepaper for details</td></tr>
+              <tr><td>Verification</td><td><span class="badge preview">Preview</span></td><td>See whitepaper for details</td></tr>
+              <tr><td>Lineage</td><td><span class="badge planned">Planned</span></td><td>Targeted Q3</td></tr>
+              <tr><td>Federation</td><td><span class="badge ga">GA</span></td><td>—</td></tr>
+              <tr><td>SDK (Python)</td><td><span class="badge planned">Planned</span></td><td>Targeted Q3 · repo + README first</td></tr>
+              <tr><td>SDK (Node / TypeScript)</td><td><span class="badge planned">Planned</span></td><td>Targeted Q4</td></tr>
+              <tr><td>Developer Console</td><td><span class="badge planned">Planned</span></td><td>Targeted Q4</td></tr>
+              <tr><td>Hosted playground / sandbox</td><td><span class="badge planned">Planned</span></td><td>Out of scope for v1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="page-meta">Maintainer note: update this table monthly. Never list a capability as ready before it is.</p>
+      </section>
+
+      <div class="pager">
+        <a href="index.html"><span class="dir">← Previous</span>Overview</a>
+        <a class="nxt" href="definitions.html"><span class="dir">Next →</span>Definitions &amp; Terminology</a>
+      </div>
+
+      <div class="page-footer">
+        <span>© 2026 Rainfall Inc.</span>
+        <span><a href="https://www.rainfall.one" target="_blank" rel="noopener">rainfall.one ↗</a></span>
+      </div>
+    </article>
+  </main>
+  <script src="assets/nav.js"></script>
+</body>
+</html>
