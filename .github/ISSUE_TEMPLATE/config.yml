@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Content workflow & editing guide
+    url: https://github.com/rainfall-one/developer-resources/blob/main/CONTRIBUTING.md
+    about: How to make a content edit and open a PR (start here before filing).
